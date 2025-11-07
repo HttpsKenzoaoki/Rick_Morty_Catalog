@@ -4,6 +4,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import Login from "./src/Screens/Login";
 import Cadastro from "./src/Screens/Cadastro";
 import HomeScreen from "./src/Screens/HomeScreen";
+import Detalhes from "./src/Screens/Detalhes";
 
 
 const Stack = createStackNavigator();
@@ -15,6 +16,7 @@ export default function App() {
         <Stack.Screen name="Login" component={Login} />
         <Stack.Screen name="Cadastro" component={Cadastro} />
         <Stack.Screen name="Inicio" component={HomeScreen} />
+        <Stack.Screen name="Detalhes" component={Detalhes} />
       </Stack.Navigator>
     </NavigationContainer>
   );
