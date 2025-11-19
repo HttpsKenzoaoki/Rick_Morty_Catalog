@@ -7,6 +7,7 @@ import {
   Dimensions,
   TextInput,
   Alert,
+  ImageBackground,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -52,12 +53,16 @@ export default function Login({ navigation }) {
   
 
   return (
- 
+    <ImageBackground
+      source={require("../../assets/Wallpaper.jpg")}
+      resizeMode="stretch"
+      style={styles.bg}
+    >
     <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+     
 
       <View style={styles.inputContainer}>
-        <Text>Email</Text>
+        <Text style={styles.label}>Email</Text>
         <TextInput
           style={styles.input}
           placeholder="Digite seu email"
@@ -66,7 +71,7 @@ export default function Login({ navigation }) {
           onChangeText={setEmail}
         />
 
-        <Text>Senha</Text>
+        <Text style={styles.label}>Senha</Text>
         <TextInput
           style={styles.input}
           placeholder="Digite sua senha"
@@ -79,36 +84,59 @@ export default function Login({ navigation }) {
       <View style={styles.buttonContainer}>
         <Button
           title="Login"
+          color="#2ecc71"
           onPress={processarLogin}
         />
       </View>
 
-      <Text style={styles.subtitle}>Não tem login?</Text>
+      <Text style={styles.cadastro_label}>Não tem login?</Text>
 
       <View style={styles.buttonContainer}>
         <Button
           title="Cadastro"
+          color="#2ecc71"
           onPress={() => navigation.navigate("Cadastro")}
         />
       </View>
     </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  bg: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#f0f0f0",
+    backgroundColor: "transparent",
   },
   title: {
-    fontSize: 24,
+    fontSize: 30,
     marginBottom: 20,
+    color: "#333333",
+    fontWeight: "bold",
   },
   subtitle: {
     marginTop: 10,
+    color: "#fff"
   },
+
+  label: {
+    color: "#fff",
+    marginBottom: 4,
+  },
+
+  cadastro_label: {
+    color: "#333333",
+    marginBottom: 10,
+    fontSize: 30,
+    fontFamily: "Arial",
+    fontWeight: "bold",
+  },  
+
   inputContainer: {
     width: windowWidth * 0.8,
     marginBottom: 5,
@@ -123,7 +151,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   buttonContainer: {
-    backgroundColor: "#ddaedd",
+    backgroundColor: "transparent",
     margin: 5,
     width: windowWidth * 0.5,
     borderRadius: 10,

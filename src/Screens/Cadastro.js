@@ -7,6 +7,7 @@ import {
   Dimensions,
   TextInput,
   Alert, 
+  ImageBackground,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -57,12 +58,16 @@ export default function Cadastro({ navigation }) {
   
 
   return (
-
+    <ImageBackground
+      source={require("../../assets/Wallpaper.jpg")}
+      resizeMode="stretch"
+      style={styles.bg}
+    >
     <View style={styles.container}>
       <Text style={styles.title}>Cadastro</Text>
 
       <View style={styles.inputContainer}>
-        <Text>Nome de Usuario</Text>
+        <Text style={styles.label}>Nome de Usuario</Text>
         <TextInput
           style={styles.input}
           placeholder="Digite seu Nome de Usuario"
@@ -71,7 +76,7 @@ export default function Cadastro({ navigation }) {
           onChangeText={setUsuario}
         />
 
-        <Text>Email</Text>
+        <Text style={styles.label}>Email</Text>
         <TextInput
           style={styles.input}
           placeholder="Digite seu email"
@@ -80,7 +85,7 @@ export default function Cadastro({ navigation }) {
           onChangeText={setEmail}
         />
 
-        <Text>Senha</Text>
+        <Text style={styles.label}>Senha</Text>
         <TextInput
           style={styles.input}
           placeholder="Digite sua senha"
@@ -90,7 +95,7 @@ export default function Cadastro({ navigation }) {
           onChangeText={setSenha}
         />
 
-        <Text>Confirme Sua Senha</Text>
+        <Text style={styles.label}>Confirme Sua Senha</Text>
         <TextInput
           style={styles.input}
           placeholder="Digite sua senha novamente"
@@ -102,6 +107,7 @@ export default function Cadastro({ navigation }) {
       <View style={styles.buttonContainer}>
         <Button
           title="Cadastrar-Se"
+          color="#2ecc71"
           onPress={ConfirmarSenha2}
         />
       </View>
@@ -109,25 +115,38 @@ export default function Cadastro({ navigation }) {
       <Text style={styles.subtitle}>Já tem uma conta?</Text>
 
       <View style={styles.buttonContainer}>
-        <Button title="Login" onPress={() => navigation.navigate("Login")}/>
+        <Button title="Login" color="#2ecc71" onPress={() => navigation.navigate("Login")}/>
       </View>
     </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
+  bg: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#f0f0f0",
+    backgroundColor: "transparent",
   },
   title: {
     fontSize: 24,
     marginBottom: 20,
+    color: '#fff',
+    fontWeight: 'bold',
   },
   subtitle: {
     marginTop: 10,
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+  label: {
+    color: '#fff',
+    marginBottom: 4,
+    fontWeight: '600',
   },
   inputContainer: {
     width: windowWidth * 0.8,
@@ -143,7 +162,7 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   buttonContainer: {
-    backgroundColor: "#ddaedd",
+    backgroundColor: "transparent",
     margin: 5,
     width: windowWidth * 0.5,
     borderRadius: 10,

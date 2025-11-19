@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Button, StyleSheet, Dimensions, Alert, FlatList, Image, ActivityIndicator, Pressable } from 'react-native';
+import { View, Text, Button, StyleSheet, Dimensions, Alert, FlatList, Image, ActivityIndicator, Pressable, ImageBackground } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 const windowWidth = Dimensions.get('window').width;
 
@@ -7,6 +7,8 @@ export default function HomeScreen({ navigation }) {
   const [personagens, setPersonagens] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [nextUrl, setNextUrl] = useState(null);
+  const [isFetchingMore, setIsFetchingMore] = useState(false);
 
   const DeslogarUser = async() =>{
     try{
@@ -25,6 +27,7 @@ export default function HomeScreen({ navigation }) {
       if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
       const json = await resposta.json();
       setPersonagens(json.results || []);
+      setNextUrl(json.info?.next || null);
     } catch (e) {
       console.error('Erro ao buscar personagens:', e);
       setError('Falha ao carregar personagens');
@@ -33,11 +36,32 @@ export default function HomeScreen({ navigation }) {
     }
   };
 
+  const carregarMais = async () => {
+    if (!nextUrl || isFetchingMore || loading) return;
+    try {
+      setIsFetchingMore(true);
+      const resposta = await fetch(nextUrl);
+      if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+      const json = await resposta.json();
+      setPersonagens(prev => [...prev, ...(json.results || [])]);
+      setNextUrl(json.info?.next || null);
+    } catch (e) {
+      console.error('Erro ao carregar mais personagens:', e);
+    } finally {
+      setIsFetchingMore(false);
+    }
+  };
+
   useEffect(() => {
     carregarPersonagens();
   }, []);
 
   return (
+    <ImageBackground
+      source={require('../../assets/Wallpaper.jpg')}
+      resizeMode="stretch"
+      style={{ flex: 1 }}
+    >
     <View style={styles.container}>
       <Text style={styles.title}>Personagens</Text>
         {loading ? (
@@ -46,7 +70,7 @@ export default function HomeScreen({ navigation }) {
           <View style={{ marginTop: 16, alignItems: 'center' }}>
             <Text style={{ color: 'red' }}>{error}</Text>
             <View style={{ marginTop: 8 }}>
-              <Button title="Tentar novamente" onPress={carregarPersonagens} />
+              <Button title="Tentar novamente" color="#2ecc71" onPress={carregarPersonagens} />
             </View>
           </View>
         ) : (
@@ -54,7 +78,7 @@ export default function HomeScreen({ navigation }) {
             data={personagens}
             renderItem={({ item }) => (
               <Pressable
-                onPress={() => navigation.navigate('Detalhes', { character: item })}
+                onPress={() => navigation.navigate('Detalhes', { id: item.id })}
                 android_ripple={{ color: '#eee' }}
                 style={({ pressed }) => [styles.personagemContainer, pressed && { opacity: 0.9 }]}
               >
@@ -67,24 +91,32 @@ export default function HomeScreen({ navigation }) {
             )}
             keyExtractor={(item) => String(item.id)}
             contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 12 }}
+            onEndReached={carregarMais}
+            onEndReachedThreshold={0.4}
+            ListFooterComponent={isFetchingMore ? (
+              <View style={{ paddingVertical: 16 }}>
+                <ActivityIndicator color="#666" />
+              </View>
+            ) : null}
           />
         )}
 
       <View style={styles.buttonContainer}>
         <Button
           title="Deslogar"
+          color="#2ecc71"
           onPress={DeslogarUser}
         />
       </View>
-
     </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f0f0f0', 
+    backgroundColor: 'transparent', 
   },
   title: {
     fontSize: 24,
@@ -117,7 +149,7 @@ const styles = StyleSheet.create({
     color: '#666'
   },
   buttonContainer: {
-    backgroundColor: '#ddd', 
+    backgroundColor: 'transparent', 
     margin: 10,
     width: windowWidth * 0.5, 
     borderRadius: 5,
